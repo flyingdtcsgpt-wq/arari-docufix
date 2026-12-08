@@ -1,0 +1,8 @@
+{
+  "name": "arari-docufix-engine",
+  "private": true,
+  "description": "kordoc 문서 엔진 (HWP·HWPX·PDF·DOCX·XLSX·PPTX 읽기·서식 보존 편집·렌더)",
+  "dependencies": {
+    "kordoc": "4.25.58"
+  }
+}

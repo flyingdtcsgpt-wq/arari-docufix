@@ -1,0 +1,25 @@
+Arari DocuFix 에 포함된 외부 구성 요소와 라이선스
+
+Arari DocuFix 는 GNU AGPLv3 로 배포합니다 (LICENSE). PDF 엔진 PyMuPDF 가 AGPLv3 이기 때문입니다.
+개인·회사 내부 사용은 자유이며, 남에게 배포할 때는 소스를 함께 공개합니다.
+
+[문서 엔진]
+- kordoc 4.25.58 .......... MIT  https://github.com/chrisryugj/kordoc  (포함 구성 요소: engine/node_modules/kordoc/NOTICE, THIRD_PARTY)
+- Node.js ................. MIT 및 포함 라이브러리 라이선스 (engine/node/LICENSE)
+
+[프로그램 라이브러리]
+- Qt / PySide6 ............ LGPLv3
+- PyMuPDF / MuPDF ......... AGPLv3 (또는 Artifex 상용)
+- python-docx ............. MIT
+- python-pptx ............. MIT
+- openpyxl ................ MIT
+- lxml .................... BSD-3-Clause; libxml2·libxslt: MIT
+- Markdown ................ BSD-3-Clause
+- Pillow .................. MIT-CMU
+- pillow-heif ............. BSD-3-Clause (libheif·libde265: LGPL, x265: GPLv2)
+- fontTools ............... MIT
+- pytesseract ............. Apache-2.0
+- pywin32 ................. PSF
+- pywinrt ................. MIT
+
+[글꼴] SIL Open Font License 1.1 — Pretendard, Noto Sans/Serif KR, 나눔고딕·나눔명조·나눔스퀘어 네오 (assets/fonts)
