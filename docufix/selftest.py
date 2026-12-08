@@ -104,6 +104,18 @@ def run(report):
         check(f"변환 {src} → {ext}", lambda src=src, ext=ext: C.convert(
             os.path.join(d, src), os.path.join(d, "cv_" + src.replace(".", "_") + ext), tempfile.mkdtemp(dir=d),
             use_installed=False)[1])
+    def hwpx_docx_b():
+        from .hwpx2docx import convert_file
+        import docx
+        out = os.path.join(d, "b.docx")
+        convert_file(os.path.join(d, "s_edit.hwpx"), out, d)
+        doc = docx.Document(out)
+        text = "\n".join(p.text for p in doc.paragraphs) + "".join(c.text for t in doc.tables for r in t.rows for c in r.cells)
+        assert "새 문단" in text and "분석·설계" in text, text[:200]
+        bold = any(r.bold for p in doc.paragraphs for r in p.runs)
+        sec = doc.sections[0]
+        return f"표 {len(doc.tables)}개, 굵게={bold}, 용지 {sec.page_width.mm:.0f}×{sec.page_height.mm:.0f}mm"
+    check("한글 → 워드 서식 변환 (B)", hwpx_docx_b)
     check("문서 비교", lambda: E.compare(os.path.join(d, "s.hwpx"), os.path.join(d, "s_edit.hwpx")).get("stats"))
     check("한/글·MS 오피스 감지", lambda: f"한글={C.has_hancom()} 워드={C.has_office('word')}", critical=False)
 

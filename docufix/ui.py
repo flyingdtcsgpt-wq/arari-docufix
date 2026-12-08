@@ -171,7 +171,8 @@ class MainWindow(QMainWindow):
         cv.setText("변환 ▾")
         cv.setPopupMode(QToolButton.InstantPopup)
         cmenu = QMenu(self)
-        for label, ext in (("워드 (DOCX)", ".docx"), ("PDF", ".pdf"), ("한글 (HWPX)", ".hwpx"),
+        for label, ext in (("워드 (DOCX, 모양 그대로)", ".docx"), ("워드 (DOCX, 내용만 — 고치기 쉬운 형태)", "content.docx"),
+                           ("PDF", ".pdf"), ("한글 (HWPX)", ".hwpx"),
                            ("텍스트 (TXT)", ".txt"), ("웹 문서 (HTML)", ".html"), ("마크다운 (MD)", ".md")):
             act(m, label + "로 저장…", lambda _=False, e=ext: self.convert_to(e))
             act(cmenu, label, lambda _=False, e=ext: self.convert_to(e))
@@ -567,6 +568,9 @@ class MainWindow(QMainWindow):
 
     # ---------------------------------------------------------- 변환
     def convert_to(self, ext):
+        content_only = ext == "content.docx"
+        if content_only:
+            ext = ".docx"
         if not self.path:
             p, _ = QFileDialog.getOpenFileName(self, "변환할 문서", self.st.value("dir", ""), OPEN_FILTER)
             if not p:
@@ -584,7 +588,8 @@ class MainWindow(QMainWindow):
         use_installed = self.st.value("use_installed", True, type=bool)
 
         def job():
-            return CV.convert(src, dst, tempfile.mkdtemp(dir=self.work), use_installed)
+            return CV.convert(src, dst, tempfile.mkdtemp(dir=self.work), use_installed and not content_only,
+                              content_only)
 
         def done(r):
             p, how = r

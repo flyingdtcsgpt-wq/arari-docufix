@@ -336,12 +336,15 @@ def office_convert(src, dst, fmt):
         pythoncom.CoUninitialize()
 
 
-def convert(src, dst, workdir=None, use_installed=True):
-    """src → dst (확장자로 형식 결정). → (경로, 쓴 방법 설명)"""
+def convert(src, dst, workdir=None, use_installed=True, content_only=False):
+    """src → dst (확장자로 형식 결정). → (경로, 쓴 방법 설명)
+    content_only: 워드로 바꿀 때 서식 대신 내용 중심(A) — 편집하기 쉬운 단순한 문서"""
     workdir = workdir or tempfile.mkdtemp(prefix="docufix_cv_")
     se = os.path.splitext(src)[1].lower()
     de = os.path.splitext(dst)[1].lower()
     fmt = {".docx": "DOCX", ".pdf": "PDF", ".hwpx": "HWPX", ".hwp": "HWP"}.get(de)
+    if content_only and fmt == "DOCX":
+        return to_docx(src, dst, workdir), "내용 중심 변환 (A): 글·제목·표·그림, 워드 기본 서식"
     if use_installed and se in (".hwp", ".hwpx") and fmt in ("DOCX", "PDF") and has_hancom():
         try:
             return hancom_convert(src, dst, fmt), "한/글로 변환 (원본 모양 그대로)"
